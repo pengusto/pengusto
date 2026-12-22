@@ -2,7 +2,7 @@
 
 <br>
 
-<picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/card-mobile.svg"><source media="(prefers-color-scheme: light) and (max-width: 600px)" srcset="assets/card-light-mobile.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/card.svg"><img src="assets/card-light.svg" alt="Hey, I am Enis. I build the layer between human intent and useful software." width="860"></picture>
+<picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/card-mobile.svg"><source media="(prefers-color-scheme: light) and (max-width: 600px)" srcset="assets/card-light-mobile.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/card.svg"><img src="assets/card-light.svg" alt="Hey, I am Enis, Frontend and Full-Stack Engineer. I build the layer between human intent and useful software." width="860"></picture>
 
 <br>
 

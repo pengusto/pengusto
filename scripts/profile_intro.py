@@ -6,6 +6,7 @@ from profile_projects import FONT, MONO, text, wrap_svg
 STATIC = Path(__file__).resolve().parents[1] / 'assets' / 'static'
 CARD = {'dark': ('#141120', '#4b3a6b', '#f5efff', '#cbbfe0', '#b79cf7', '#231c36'),
         'light': ('#f7f8ff', '#ddd0ee', '#30203f', '#554568', '#6b3fb0', '#efe7fb')}
+ROLE = 'Frontend and Full-Stack Engineer'
 TOPICS = (('AI agents', 112), ('Local-first tools', 156), ('Developer tools', 156), ('Games', 90))
 
 
@@ -23,23 +24,25 @@ def chips(origin_x, origin_y, per_row, fill, edge, color, scale=1):
 def card(theme, mobile):
     background, edge, title, body, accent, fill = CARD[theme]
     avatar = (STATIC / 'avatar.txt').read_text().strip()
-    width, height = (420, 400) if mobile else (860, 220)
-    cx, cy = (210, 92) if mobile else (110, 110)
+    width, height = (420, 432) if mobile else (860, 230)
+    cx, cy = (210, 92) if mobile else (110, 115)
     svg = f'<rect x="1" y="1" width="{width - 2}" height="{height - 2}" rx="18" fill="{background}" stroke="{edge}"/>'
     svg += f'<clipPath id="round"><circle cx="{cx}" cy="{cy}" r="64"/></clipPath>'
     svg += f'<image href="{avatar}" x="{cx - 64}" y="{cy - 64}" width="128" height="128" clip-path="url(#round)" preserveAspectRatio="xMidYMid slice"/>'
     svg += f'<circle cx="{cx}" cy="{cy}" r="69" fill="none" stroke="{accent}" stroke-width="2"/>'
     if mobile:
         svg += text(210, 208, 'Hey, I’m Enis.', 36, title, 700, anchor='middle')
+        svg += text(210, 242, ROLE, 20, accent, 700, anchor='middle')
         for row, line in enumerate(('I build the layer between', 'human intent and useful software.')):
-            svg += text(210, 246 + row * 28, line, 20, body, anchor='middle')
-        svg += chips(68, 298, 2, fill, edge, accent)
+            svg += text(210, 278 + row * 28, line, 20, body, anchor='middle')
+        svg += chips(68, 330, 2, fill, edge, accent)
     else:
-        svg += text(220, 66, 'Hey, I’m Enis.', 34, title, 700)
-        svg += text(220, 104, 'I build the layer between human intent and useful software.', 20, body)
-        svg += text(220, 132, 'AI agents, local-first tools and developer workflows.', 20, body)
-        svg += chips(220, 154, 4, fill, edge, accent)
-    return wrap_svg(width, height, 'Hey, I am Enis. I build the layer between human intent and useful software.', svg)
+        svg += text(220, 56, 'Hey, I’m Enis.', 34, title, 700)
+        svg += text(220, 88, ROLE, 20, accent, 700)
+        svg += text(220, 124, 'I build the layer between human intent and useful software.', 20, body)
+        svg += text(220, 150, 'AI agents, local-first tools and developer workflows.', 20, body)
+        svg += chips(220, 174, 4, fill, edge, accent)
+    return wrap_svg(width, height, 'Hey, I am Enis, ' + ROLE + '. I build the layer between human intent and useful software.', svg)
 
 
 def portrait(x, y, size):
