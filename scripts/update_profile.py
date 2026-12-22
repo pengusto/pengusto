@@ -95,7 +95,7 @@ def update(output, *, dry_run=False, source=collect, now=None):
     # Exclude retrieval time and irrelevant API metadata: identical input is a no-op.
     material={'days':days,'public_repos':profile['public_repos'],'followers':profile['followers'],
              'projects':profile['projects'],
-              'renderer_sha256':hashlib.sha256(b''.join(Path(__file__).with_name(n).read_bytes() for n in ('profile_widgets.py','profile_theme.py','profile_projects.py','profile_intro.py'))).hexdigest()}
+              'renderer_sha256':hashlib.sha256(b''.join((Path(__file__).parent/n).read_bytes() for n in ('profile_widgets.py','profile_theme.py','profile_projects.py','profile_intro.py','../assets/static/wordmark-ascii.svg','../assets/static/portrait-ascii.svg','../assets/static/avatar.txt'))).hexdigest()}
     digest=hashlib.sha256(json.dumps(material,sort_keys=True).encode()).hexdigest()
     previous={}
     manifest=output/'github-data.json'

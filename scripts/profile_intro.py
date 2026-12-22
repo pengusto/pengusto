@@ -47,6 +47,14 @@ def portrait(x, y, size):
     return f'<svg x="{x}" y="{y}" width="{size}" height="{size}" viewBox="609 69 362 362">{art}</svg>'
 
 
+def wordmark(x, y, width, view, stroke=0):
+    art = (STATIC / 'wordmark-ascii.svg').read_text()
+    if stroke:
+        art = re.sub(r'<text ([^>]*?)fill="(#[0-9a-fA-F]{6})"', rf'<text stroke="\2" stroke-width="{stroke}" \1fill="\2"', art)
+    height = width * view[3] / view[2]
+    return f'<svg x="{x}" y="{y}" width="{width}" height="{height:.0f}" viewBox="{" ".join(map(str, view))}">{art}</svg>'
+
+
 def rows(data):
     total = sum(day['count'] for day in data['days'])
     active = sum(day['count'] > 0 for day in data['days'])
@@ -62,18 +70,22 @@ def rows(data):
 
 
 def terminal(data, mobile):
-    width, height = (420, 560) if mobile else (860, 300)
+    width, height = (420, 820) if mobile else (860, 450)
     svg = f'<rect x="1" y="1" width="{width - 2}" height="{height - 2}" rx="14" fill="#0e0c16" stroke="#4b3a6b"/>'
     svg += f'<path d="M1 36H{width - 1}" stroke="#2c2342"/>'
     for index, color in enumerate(('#ff5f57', '#febc2e', '#28c840')):
         svg += f'<circle cx="{22 + index * 18}" cy="19" r="5.5" fill="{color}"/>'
     svg += text(width / 2, 23, 'pengusto@github: ~', 12, '#8d82a8', mono=True, anchor='middle')
     if mobile:
-        svg += portrait(90, 46, 240)
-        x, y, size, label_width = 24, 330, 16, 108
+        # Two rows so the letters stay readable on a phone.
+        svg += wordmark(16, 48, 388, (30, 68, 603, 192), 1.1) + wordmark(16, 176, 388, (633, 68, 603, 192), 1.1)
+        svg += portrait(90, 306, 240)
+        x, y, size, label_width = 24, 590, 16, 108
     else:
-        svg += portrait(18, 46, 240)
-        x, y, size, label_width = 292, 76, 17, 128
+        svg += wordmark(24, 46, 812, (30, 68, 1206, 192))
+        svg += f'<path d="M24 186H836" stroke="#2c2342"/>'
+        svg += portrait(18, 196, 240)
+        x, y, size, label_width = 292, 226, 17, 128
     svg += text(x, y, 'pengusto', size + 5, '#d9c7ff', 700, mono=True)
     svg += f'<path d="M{x} {y + 10}H{width - 24}" stroke="#2c2342"/>'
     line = y + 34
