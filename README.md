@@ -2,11 +2,11 @@
 
 <br>
 
-<picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/static/hero-dark-mobile.svg"><source media="(prefers-color-scheme: light) and (max-width: 600px)" srcset="assets/static/hero-light-mobile.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/static/hero-dark.svg"><img src="assets/static/hero-light.svg" alt="Pengusto profile card" width="860"></picture>
+<picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/card-mobile.svg"><source media="(prefers-color-scheme: light) and (max-width: 600px)" srcset="assets/card-light-mobile.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/card.svg"><img src="assets/card-light.svg" alt="Hey, I am Enis. I build the layer between human intent and useful software." width="860"></picture>
 
 <br>
 
-<picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/static/intro-dark-mobile.svg"><source media="(prefers-color-scheme: light) and (max-width: 600px)" srcset="assets/static/intro-light-mobile.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/static/intro-dark.svg"><img src="assets/static/intro-light.svg" alt="Franky portrait and Pengusto terminal wordmark" width="860"></picture>
+<picture><source media="(max-width: 600px)" srcset="assets/terminal-mobile.svg"><img src="assets/terminal.svg" alt="Terminal with Franky portrait and current GitHub numbers" width="860"></picture>
 
 <br>
 
@@ -89,11 +89,3 @@
 </p>
 
 If one of my tools or patches helps you, you can [support my open-source work on GitHub Sponsors](https://github.com/sponsors/pengusto). Thank you!
-
-<details>
-<summary>Public GitHub stats</summary>
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme-stats/stats.svg"><img src="assets/readme-stats/stats-light.svg" alt="Public GitHub statistics" width="410"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme-stats/top-langs.svg"><img src="assets/readme-stats/top-langs-light.svg" alt="Languages across my public repositories (code composition, not proficiency)" width="410"></picture>
-
-</details>

@@ -45,7 +45,7 @@ class UpdateTests(unittest.TestCase):
             root=Path(temp); update(root,source=lambda _:fixture(),now=NOW)
             days,profile=fixture();days[-1]['count']=33;days[-1]['level']=4
             changed=update(root,source=lambda _:(days,profile),now=NOW+timedelta(hours=1))
-            self.assertEqual(set(changed),{name for name in FILES if '/project-' not in name})
+            self.assertEqual(set(changed),{name for name in FILES if '/project-' not in name and '/card' not in name})
             manifest=json.loads((root/'github-data.json').read_text())
             self.assertEqual(manifest['total'],sum(d['count'] for d in days))
 

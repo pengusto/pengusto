@@ -14,9 +14,10 @@ from urllib.request import Request, urlopen
 from urllib.parse import urlparse
 import xml.etree.ElementTree as ET
 from profile_widgets import render
+from profile_intro import INTRO_FILES
 from profile_projects import PROJECT_NAMES, PROJECT_FILES, validate_project
 
-FILES=('assets/city.svg','assets/city-light.svg','assets/city-mobile.svg','assets/city-light-mobile.svg',*PROJECT_FILES,'github-data.json')
+FILES=('assets/city.svg','assets/city-light.svg','assets/city-mobile.svg','assets/city-light-mobile.svg',*PROJECT_FILES,*INTRO_FILES,'github-data.json')
 OWNER='pengusto'
 
 class Calendar(HTMLParser):
@@ -94,7 +95,7 @@ def update(output, *, dry_run=False, source=collect, now=None):
     # Exclude retrieval time and irrelevant API metadata: identical input is a no-op.
     material={'days':days,'public_repos':profile['public_repos'],'followers':profile['followers'],
              'projects':profile['projects'],
-              'renderer_sha256':hashlib.sha256(Path(__file__).with_name('profile_widgets.py').read_bytes()+Path(__file__).with_name('profile_theme.py').read_bytes()+Path(__file__).with_name('profile_projects.py').read_bytes()).hexdigest()}
+              'renderer_sha256':hashlib.sha256(b''.join(Path(__file__).with_name(n).read_bytes() for n in ('profile_widgets.py','profile_theme.py','profile_projects.py','profile_intro.py'))).hexdigest()}
     digest=hashlib.sha256(json.dumps(material,sort_keys=True).encode()).hexdigest()
     previous={}
     manifest=output/'github-data.json'

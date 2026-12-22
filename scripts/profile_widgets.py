@@ -7,6 +7,7 @@ from copy import deepcopy
 from datetime import date, timedelta
 from profile_theme import dark_svg, light_svg
 from profile_projects import render_projects
+from profile_intro import render_intro
 def t(x,y,s,size=20,color='#d6c9e8',weight=400,anchor='start'):
  return f'<text x="{x}" y="{y}" fill="{color}" font-family="Arial,sans-serif" font-size="{size}" font-weight="{weight}" text-anchor="{anchor}">{escape(str(s))}</text>'
 def frame(w,h,inner,label):
@@ -81,3 +82,4 @@ def render(out, days, profile, fetched_at, input_hash):
   (a/dark_name).write_text(dark_svg(raw))
   (a/light_name).write_text(light_svg(raw))
  render_projects(a,profile['projects'])
+ render_intro(a,data)
