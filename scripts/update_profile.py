@@ -16,7 +16,7 @@ import xml.etree.ElementTree as ET
 from profile_widgets import render
 from profile_projects import PROJECT_NAMES, PROJECT_FILES, validate_project
 
-FILES=('assets/city.svg','assets/city-light.svg','assets/city-mobile.svg','assets/city-light-mobile.svg','assets/scan.svg','assets/scan-mobile.svg','assets/scan-light.svg','assets/scan-light-mobile.svg',*PROJECT_FILES,'github-data.json')
+FILES=('assets/city.svg','assets/city-light.svg','assets/city-mobile.svg','assets/city-light-mobile.svg',*PROJECT_FILES,'github-data.json')
 OWNER='pengusto'
 
 class Calendar(HTMLParser):
@@ -81,20 +81,19 @@ def collect(today):
     if profile.get('login','').lower()!=OWNER: raise ValueError('Unexpected profile owner')
     for key in ('public_repos','followers'):
         if type(profile.get(key)) is not int or profile[key]<0: raise ValueError('Invalid profile metric')
-    avatar=fetch(f'https://avatars.githubusercontent.com/u/106893073?v=4')
     profile['projects']=[]
     for name in PROJECT_NAMES:
         meta=json.loads(fetch(f'https://api.github.com/repos/{OWNER}/{name}'))
         languages=json.loads(fetch(f'https://api.github.com/repos/{OWNER}/{name}/languages'))
         profile['projects'].append(validate_project(meta,languages,name))
-    return parse_calendar(calendar,today),profile,avatar
+    return parse_calendar(calendar,today),profile
 
 def update(output, *, dry_run=False, source=collect, now=None):
     now=now or datetime.now(timezone.utc)
-    days,profile,avatar=source(now.date())
+    days,profile=source(now.date())
     # Exclude retrieval time and irrelevant API metadata: identical input is a no-op.
     material={'days':days,'public_repos':profile['public_repos'],'followers':profile['followers'],
-              'avatar_sha256':hashlib.sha256(avatar).hexdigest(),'projects':profile['projects'],
+             'projects':profile['projects'],
               'renderer_sha256':hashlib.sha256(Path(__file__).with_name('profile_widgets.py').read_bytes()+Path(__file__).with_name('profile_theme.py').read_bytes()+Path(__file__).with_name('profile_projects.py').read_bytes()).hexdigest()}
     digest=hashlib.sha256(json.dumps(material,sort_keys=True).encode()).hexdigest()
     previous={}
@@ -106,7 +105,7 @@ def update(output, *, dry_run=False, source=collect, now=None):
     # Network, input validation and the complete render finish before replacing any output.
     with tempfile.TemporaryDirectory(prefix='.profile-update-',dir=output.parent) as temp:
         staging=Path(temp)
-        render(staging,days,profile,avatar,stamp,digest)
+        render(staging,days,profile,stamp,digest)
         for name in FILES:
             file=staging/name
             if name.endswith('.svg'):

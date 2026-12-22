@@ -1,5 +1,4 @@
 """Regression checks for data loss, changed calendar markup and needless commits."""
-import io
 import json
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -7,23 +6,21 @@ import sys
 import tempfile
 import unittest
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
-from PIL import Image
 from update_profile import FILES, parse_calendar, update
 
 NOW=datetime(2026,10,23,12,tzinfo=timezone.utc)
 
 def fixture(zero=False):
     days=[{'date':str(NOW.date()-timedelta(days=364-i)),'count':0 if zero or i%5 else 2,'level':0 if zero or i%5 else 1} for i in range(365)]
-    buffer=io.BytesIO(); Image.new('RGB',(12,12),'#bd93f9').save(buffer,format='PNG')
-    projects=[{'name':name,'description':'A public project with a useful purpose.','url':'https://github.com/pengusto/'+name,'topics':['developer-tools','learning'],'stars':i,'pushed_at':'2026-10-23T12:00:00Z','languages':{'JavaScript':80,'HTML':20}} for i,name in enumerate(('kaplum-studio','push-my-tabs','let-him-grill','penguin-patches'))]
-    return days,{'public_repos':28,'followers':2,'projects':projects},buffer.getvalue()
+    projects=[{'name':name,'description':'A public project with a useful purpose.','url':'https://github.com/pengusto/'+name,'topics':['developer-tools','learning'],'stars':i,'pushed_at':'2026-10-23T12:00:00Z','languages':{'JavaScript':80,'HTML':20}} for i,name in enumerate(('push-my-tabs','cookbook','let-him-grill','penguin-patches'))]
+    return days,{'public_repos':28,'followers':2,'projects':projects}
 
 def snapshot(root):
     return {str(p.relative_to(root)):p.read_bytes() for p in root.rglob('*') if p.is_file()}
 
 class UpdateTests(unittest.TestCase):
     def test_calendar_counts_and_changed_markup(self):
-        days,_,_=fixture()
+        days,_=fixture()
         html=''.join(f'<td data-date="{d["date"]}" id="d{i}" data-level="{d["level"]}"></td><tool-tip for="d{i}">{str(d["count"])+" contributions" if d["count"] else "No contributions"} on a day.</tool-tip>' for i,d in enumerate(days))
         self.assertEqual(parse_calendar(html,NOW.date()),days)
         with self.assertRaises(ValueError):
@@ -43,33 +40,27 @@ class UpdateTests(unittest.TestCase):
             self.assertEqual(update(root,source=source,now=NOW+timedelta(hours=2)),[])
             self.assertEqual(snapshot(root),before)
 
-    def test_data_changes_refresh_metrics_and_both_scan_variants(self):
+    def test_data_changes_refresh_city(self):
         with tempfile.TemporaryDirectory() as temp:
             root=Path(temp); update(root,source=lambda _:fixture(),now=NOW)
-            days,profile,avatar=fixture();days[-1]['count']=33;days[-1]['level']=4
-            changed=update(root,source=lambda _:(days,profile,avatar),now=NOW+timedelta(hours=1))
+            days,profile=fixture();days[-1]['count']=33;days[-1]['level']=4
+            changed=update(root,source=lambda _:(days,profile),now=NOW+timedelta(hours=1))
             self.assertEqual(set(changed),{name for name in FILES if '/project-' not in name})
             manifest=json.loads((root/'github-data.json').read_text())
             self.assertEqual(manifest['total'],sum(d['count'] for d in days))
-            for name in ['scan.svg','scan-mobile.svg','scan-light.svg','scan-light-mobile.svg']:
-                self.assertIn(f"{manifest['total']:,}",(root/'assets'/name).read_text())
 
-    def test_fetch_or_avatar_failure_keeps_previous_outputs(self):
+    def test_fetch_failure_keeps_previous_outputs(self):
         with tempfile.TemporaryDirectory() as temp:
             root=Path(temp);update(root,source=lambda _:fixture(),now=NOW);before=snapshot(root)
             def fail(_): raise RuntimeError('Simulated GitHub outage')
             with self.assertRaises(RuntimeError): update(root,source=fail,now=NOW)
-            self.assertEqual(snapshot(root),before)
-            days,profile,_=fixture()
-            with self.assertRaises(Exception):
-                update(root,source=lambda _:(days,profile,b'not an image'),now=NOW)
             self.assertEqual(snapshot(root),before)
             self.assertFalse(list(root.parent.glob('.profile-update-*')))
 
     def test_light_palette_preserves_data_and_readable_text(self):
         with tempfile.TemporaryDirectory() as temp:
             root=Path(temp); update(root,source=lambda _:fixture(),now=NOW)
-            for dark,light in [('city.svg','city-light.svg'),('city-mobile.svg','city-light-mobile.svg'),('scan.svg','scan-light.svg'),('scan-mobile.svg','scan-light-mobile.svg'),('project-kaplum-studio.svg','project-kaplum-studio-light.svg')]:
+            for dark,light in [('city.svg','city-light.svg'),('city-mobile.svg','city-light-mobile.svg'),('project-push-my-tabs.svg','project-push-my-tabs-light.svg')]:
                 import xml.etree.ElementTree as ET
                 a=ET.parse(root/'assets'/dark).getroot()
                 b=ET.parse(root/'assets'/light).getroot()
@@ -90,25 +81,25 @@ class UpdateTests(unittest.TestCase):
     def test_project_stats_refresh_all_variants_without_completion_claims(self):
         with tempfile.TemporaryDirectory() as temp:
             root=Path(temp); update(root,source=lambda _:fixture(),now=NOW)
-            days,profile,avatar=fixture();profile['projects'][0]['stars']=17
+            days,profile=fixture();profile['projects'][0]['stars']=17
             profile['projects'][0]['languages']={'JavaScript':55,'HTML':45}
-            changed=update(root,source=lambda _:(days,profile,avatar),now=NOW)
-            self.assertEqual(set(changed),{'assets/project-kaplum-studio.svg','assets/project-kaplum-studio-light.svg','github-data.json'})
-            for name in ('project-kaplum-studio.svg','project-kaplum-studio-light.svg'):
+            changed=update(root,source=lambda _:(days,profile),now=NOW)
+            self.assertEqual(set(changed),{'assets/project-push-my-tabs.svg','assets/project-push-my-tabs-light.svg','github-data.json'})
+            for name in ('project-push-my-tabs.svg','project-push-my-tabs-light.svg'):
                 svg=(root/'assets'/name).read_text()
                 self.assertIn('JavaScript',svg);self.assertIn('★ 17',svg)
                 self.assertNotIn('code share',svg)
                 self.assertNotIn('%',svg)
                 self.assertNotIn('completion', ''.join(__import__('re').findall(r'<text[^>]*>(.*?)</text>',svg)))
-            self.assertEqual(update(root,source=lambda _:(days,profile,avatar),now=NOW),[])
+            self.assertEqual(update(root,source=lambda _:(days,profile),now=NOW),[])
 
     def test_rejects_private_or_unexpected_project_data(self):
         from profile_projects import validate_project
-        meta={'full_name':'pengusto/kaplum-studio','private':False,'html_url':'https://github.com/pengusto/kaplum-studio','stargazers_count':1,'pushed_at':'2026-10-23T12:00:00Z','topics':[]}
-        self.assertEqual(validate_project(meta,{},'kaplum-studio')['name'],'kaplum-studio')
-        for bad in ({**meta,'private':True},{**meta,'full_name':'another/kaplum-studio'},{**meta,'stargazers_count':-1}):
-            with self.assertRaises(ValueError):validate_project(bad,{'JavaScript':3},'kaplum-studio')
-        with self.assertRaises(ValueError):validate_project(meta,{'JavaScript':-3},'kaplum-studio')
+        meta={'full_name':'pengusto/push-my-tabs','private':False,'html_url':'https://github.com/pengusto/push-my-tabs','stargazers_count':1,'pushed_at':'2026-10-23T12:00:00Z','topics':[]}
+        self.assertEqual(validate_project(meta,{},'push-my-tabs')['name'],'push-my-tabs')
+        for bad in ({**meta,'private':True},{**meta,'full_name':'another/push-my-tabs'},{**meta,'stargazers_count':-1}):
+            with self.assertRaises(ValueError):validate_project(bad,{'JavaScript':3},'push-my-tabs')
+        with self.assertRaises(ValueError):validate_project(meta,{'JavaScript':-3},'push-my-tabs')
 
     def test_city_has_handle_and_workflow_stages_every_generated_file(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -125,19 +116,25 @@ class UpdateTests(unittest.TestCase):
             def handle_starttag(self,tag,attrs):
                 a=dict(attrs)
                 if tag=='a': self.href=a.get('href')
-                if tag=='img' and a.get('src','').startswith('profile/assets/project-') and not a.get('src','').startswith('profile/assets/project-site-'):
+                if tag=='img' and a.get('src','').startswith('assets/project-') and not a.get('src','').startswith('assets/project-site-'):
                     self.cards[a['src'].split('?')[0]]=self.href
             def handle_endtag(self,tag):
                 if tag=='a':self.href=None
         parser=Cards();parser.feed((Path(__file__).parents[1]/'README.md').read_text())
         from profile_projects import PROJECT_NAMES
-        self.assertEqual(parser.cards,{'profile/assets/project-'+n+'-light.svg':'https://github.com/pengusto/'+n for n in PROJECT_NAMES})
+        self.assertEqual(parser.cards,{'assets/project-'+n+'-light.svg':'https://github.com/pengusto/'+n for n in PROJECT_NAMES})
+
+    def test_every_local_readme_reference_exists(self):
+        base=Path(__file__).parents[1]
+        refs=__import__('re').findall(r'(?:src|srcset)="([^"]+)"',(base/'README.md').read_text())
+        self.assertTrue(refs)
+        self.assertEqual([r for r in refs if not (base/r).is_file()],[])
 
     def test_city_uses_last_year_labels_without_visible_dates(self):
         import xml.etree.ElementTree as ET
         with tempfile.TemporaryDirectory() as temp:
-            root=Path(temp);days,profile,avatar=fixture();days[-1]['count']=2930-sum(d['count'] for d in days[:-1])
-            update(root,source=lambda _:(days,profile,avatar),now=NOW)
+            root=Path(temp);days,profile=fixture();days[-1]['count']=2930-sum(d['count'] for d in days[:-1])
+            update(root,source=lambda _:(days,profile),now=NOW)
             for name in ('city.svg','city-mobile.svg','city-light.svg','city-light-mobile.svg'):
                 svg=ET.parse(root/'assets'/name).getroot()
                 labels=[n.text for n in svg.iter('{http://www.w3.org/2000/svg}text')]

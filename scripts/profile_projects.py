@@ -5,8 +5,8 @@ from pathlib import Path
 import textwrap
 from profile_theme import dark_svg, light_svg
 
-PROJECT_NAMES=('kaplum-studio','push-my-tabs','let-him-grill','penguin-patches')
-DISPLAY_NAMES={'kaplum-studio':'Kaplum Studio','push-my-tabs':'Push My Tabs','let-him-grill':'Let Him Grill','penguin-patches':'Penguin Patches'}
+PROJECT_NAMES=('push-my-tabs','cookbook','let-him-grill','penguin-patches')
+DISPLAY_NAMES={'cookbook':'Cookbook','push-my-tabs':'Push My Tabs','let-him-grill':'Let Him Grill','penguin-patches':'Penguin Patches'}
 
 def validate_project(meta, languages, name):
     if meta.get('full_name')!='pengusto/'+name or meta.get('private') is not False:
