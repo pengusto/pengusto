@@ -35,7 +35,7 @@ def daily_average(days):
  window=[d for d in days if end-timedelta(days=364)<=date.fromisoformat(d['date'])<=end]
  return sum(d['count'] for d in window)/len(window)
 def average_label(days):
- return 'Ø '+f'{daily_average(days):.1f}'.replace('.',',')+' Beiträge pro Tag'
+ return f'{daily_average(days):.1f} per day on average'
 def render(out, days, profile, fetched_at, input_hash):
  a=out/'assets';a.mkdir(parents=True,exist_ok=True)
  total=sum(d['count'] for d in days);active=sum(d['count']>0 for d in days);peak=max(d['count'] for d in days)

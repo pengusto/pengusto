@@ -1,8 +1,14 @@
 <picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/static/banner-dark-mobile.png"><source media="(prefers-color-scheme: light) and (max-width: 600px)" srcset="assets/static/banner-light-mobile.png"><source media="(prefers-color-scheme: dark)" srcset="assets/static/banner-dark.png"><img src="assets/static/banner-light.png" alt="Pengusto, useful tools and thoughtful interactions" width="860"></picture>
 
+<br>
+
 <picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/static/hero-dark-mobile.svg"><source media="(prefers-color-scheme: light) and (max-width: 600px)" srcset="assets/static/hero-light-mobile.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/static/hero-dark.svg"><img src="assets/static/hero-light.svg" alt="Pengusto profile card" width="860"></picture>
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/static/portrait-dark.svg"><img src="assets/static/portrait-light.svg" alt="Franky portrait with orbit ring" width="20%" align="middle"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="assets/static/terminal-dark.svg"><img src="assets/static/terminal-light.svg" alt="Pengusto terminal wordmark" width="78%" align="middle"></picture></p>
+<br>
+
+<picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/static/intro-dark-mobile.svg"><source media="(prefers-color-scheme: light) and (max-width: 600px)" srcset="assets/static/intro-light-mobile.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/static/intro-dark.svg"><img src="assets/static/intro-light.svg" alt="Franky portrait and Pengusto terminal wordmark" width="860"></picture>
+
+<br>
 
 ## Selected work
 
@@ -10,16 +16,20 @@
 
 <p align="center"><a href="https://pengusto.github.io/worldfolio/">Drive through Worldfolio →</a> · <a href="https://github.com/pengusto/worldfolio">Source & credits</a></p>
 
-<p align="center"><a href="https://github.com/pengusto/push-my-tabs"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-push-my-tabs.svg"><img src="assets/project-push-my-tabs-light.svg" alt="Push My Tabs repository" width="400"></picture></a>
-<a href="https://github.com/pengusto/cookbook"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-cookbook.svg"><img src="assets/project-cookbook-light.svg" alt="Cookbook repository" width="400"></picture></a>
-<a href="https://github.com/pengusto/let-him-grill"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-let-him-grill.svg"><img src="assets/project-let-him-grill-light.svg" alt="Let Him Grill repository" width="400"></picture></a>
-<a href="https://github.com/pengusto/penguin-patches"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-penguin-patches.svg"><img src="assets/project-penguin-patches-light.svg" alt="Penguin Patches repository" width="400"></picture></a></p>
+<p align="center"><a href="https://github.com/pengusto/push-my-tabs"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-push-my-tabs.svg"><img src="assets/project-push-my-tabs-light.svg" alt="Push My Tabs repository"></picture></a>
+<a href="https://github.com/pengusto/cookbook"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-cookbook.svg"><img src="assets/project-cookbook-light.svg" alt="Cookbook repository"></picture></a>
+<a href="https://github.com/pengusto/let-him-grill"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-let-him-grill.svg"><img src="assets/project-let-him-grill-light.svg" alt="Let Him Grill repository"></picture></a>
+<a href="https://github.com/pengusto/penguin-patches"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-penguin-patches.svg"><img src="assets/project-penguin-patches-light.svg" alt="Penguin Patches repository"></picture></a></p>
 
 <p align="center">Websites: <a href="https://pengusto.github.io/push-my-tabs/">Push My Tabs</a> · <a href="https://pengusto.github.io/cookbook/">Cookbook</a> · <a href="https://pengusto.github.io/let-him-grill/">Let Him Grill</a></p>
+
+<br>
 
 ## The city I’m building
 
 <picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/city-mobile.svg"><source media="(prefers-color-scheme: light) and (max-width: 600px)" srcset="assets/city-light-mobile.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/city.svg"><img src="assets/city-light.svg" alt="Contribution city built from my public GitHub calendar" width="860"></picture>
+
+<br>
 
 ## Creative toolkit
 
@@ -67,6 +77,8 @@
 <img src="assets/badges/docker.svg" alt="Docker" height="22">
 <img src="assets/badges/cloudflare.svg" alt="Cloudflare" height="22">
 </p>
+
+<br>
 
 ## Let’s connect
 
